@@ -3,7 +3,11 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-  <meta name="theme-color" content="#0b6b52" />
+  <meta name="theme-color" content="#071b2b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="BiciCoruña" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <meta name="description" content="Planifica rutas en bicicleta por A Coruña con estaciones BiciCoruña y red ciclable." />
   <title>BiciCoruña Planner</title>
   <link rel="manifest" href="manifest.webmanifest" />
@@ -13,12 +17,12 @@
 </head>
 <body>
   <header class="topbar">
-    <div class="brand"><div class="brand-icon">🚲</div><div><strong>BiciCoruña</strong><small>PLANNER · A CORUÑA</small></div></div>
+    <div class="brand"><img class="brand-icon" src="icon.svg" alt=""/><div><strong>BiciCoruña</strong><small>PLANNER · A CORUÑA</small></div></div><div class="brand-subtitle">Pedalea la ciudad</div>
     <button id="locateBtn" class="icon-btn" title="Usar mi ubicación" aria-label="Usar mi ubicación">◎</button>
   </header>
   <main class="layout">
     <section class="panel">
-      <div class="intro"><span class="eyebrow">MUÉVETE EN BICI</span><h1>Tu ruta, a tu manera.</h1><p>Planifica trayectos entre estaciones o desde cualquier punto de A Coruña.</p></div>
+      <div class="intro"><span class="eyebrow">A CORUÑA SOBRE RUEDAS</span><h1>Muévete a tu ritmo<span>.</span></h1><p>Encuentra una bici, descubre tu estación o prepara tu próximo trayecto.</p></div>
       <section class="finder-card" aria-labelledby="finderTitle">
         <div class="finder-heading"><div><span class="eyebrow">BICORUÑA A TU ALCANCE</span><h2 id="finderTitle">Encuentra tu estación</h2></div><span class="finder-icon">⌖</span></div>
         <div class="bike-filters">
@@ -29,7 +33,7 @@
         <button id="nearestMeBtn" class="finder-btn">◎ Estación más cercana a mí</button>
         <div class="destination-finder">
           <label for="stationDestination">Estación más cercana a mi destino</label>
-          <div class="destination-input"><input id="stationDestination" placeholder="Dirección, lugar o destino…" autocomplete="off"><button id="nearestDestinationBtn" aria-label="Buscar estación cercana">Buscar</button></div>
+          <div class="destination-input"><input id="stationDestination" placeholder="Ej. Marineda City, Riazor…" autocomplete="off"><button id="nearestDestinationBtn" aria-label="Buscar estación cercana">Buscar</button></div><div class="search-hint">Busca comercios, centros comerciales, calles o direcciones.</div><div id="placeChoices" class="place-choices hidden"></div>
         </div>
         <div id="nearestResults" class="nearest-results hidden" aria-live="polite"></div>
       </section>
@@ -59,10 +63,10 @@
       <div id="result" class="result hidden"></div>
       <div class="data-note">Datos de estaciones y red ciclable: fuentes públicas. Las rutas son orientativas; comprueba siempre la señalización y las condiciones del tráfico.</div>
     </section>
-    <section class="map-panel"><div id="map"></div><div class="map-legend"><span><i class="legend-bike"></i> Estación BiciCoruña</span><span><i class="legend-lane"></i> Vía ciclable</span></div><button id="mapReset" class="map-reset">Centrar A Coruña</button></section>
+    <section class="map-panel" id="mapSection"><div class="map-label">MAPA EN DIRECTO <span>· A CORUÑA</span></div><div id="map"></div><div class="map-legend"><span><i class="legend-bike"></i> Estación BiciCoruña</span><span><i class="legend-lane"></i> Vía ciclable</span></div><button id="mapReset" class="map-reset">Centrar A Coruña</button></section>
   </main>
   <div id="stationModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-card"><div class="modal-head"><div><span class="eyebrow">BICICORUÑA</span><h2 id="modalTitle">Elige una estación</h2></div><button id="closeModal" class="icon-btn">×</button></div><input id="stationSearch" class="station-search" placeholder="Buscar estación…"><div id="stationList" class="station-list"></div></div></div>
-  <footer>Hecho para pedalear por A Coruña · <a href="https://www.coruna.gal/bicicoruna/es" target="_blank" rel="noreferrer">BiciCoruña oficial</a></footer>
+  <nav class="mobile-nav" aria-label="Navegación"><button data-scroll="finderTitle"><span>⌖</span>Estaciones</button><button data-scroll="origin"><span>↗</span>Planificar</button><button data-scroll="mapSection"><span>▧</span>Mapa</button></nav><footer><span class="footer-mark">A</span><span>Proyecto independiente · Datos públicos</span> · <a href="https://www.coruna.gal/bicicoruna/es" target="_blank" rel="noreferrer">BiciCoruña</a></footer>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="app.js"></script>
 </body>

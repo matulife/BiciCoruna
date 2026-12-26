@@ -9,7 +9,10 @@ Aplicación web progresiva (PWA) para planificar desplazamientos en bicicleta po
 - Red ciclable oficial municipal (ArcGIS REST).
 - Origen y destino por estación, dirección o ubicación actual.
 - Cálculo de ruta con perfil de bicicleta y visualización del recorrido.
-- Diseño adaptable a móvil e instalable como PWA.
+- Diseño móvil tipo app, navegación inferior y modo pantalla completa.
+- Búsqueda de lugares y comercios (por ejemplo, Marineda City) con selección de resultados y estaciones próximas.
+- Filtros para bicicletas normales y eléctricas según los datos publicados por GBFS.
+- Icono de inicio iOS y metadatos para guardar en pantalla de inicio de Safari.
 
 ## Ejecutar en local
 
@@ -50,3 +53,8 @@ Abre `http://localhost:8080`.
 ## Licencias y atribución
 
 El mapa utiliza datos © OpenStreetMap contributors. Los datos municipales deben conservar su atribución al Concello da Coruña. El feed GBFS de BiciCoruña está catalogado como CC-BY-4.0 en Mobility Database; revisa las condiciones de cada fuente antes de redistribuir o explotar los datos.
+
+
+## Identidad visual
+
+La aplicación usa una identidad propia inspirada en movilidad urbana y no incorpora el escudo ni el logotipo oficial del Concello. El manual municipal vigente exige supervisión y visto bueno del Servicio de Innovación y Desarrollo Tecnológico para usar las marcas municipales; consulta https://www.coruna.gal/web/gl/concello/administracion/imaxe-corporativa?argIdioma=es antes de añadirlas.
