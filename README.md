@@ -58,3 +58,11 @@ El mapa utiliza datos © OpenStreetMap contributors. Los datos municipales deben
 ## Identidad visual
 
 La aplicación usa una identidad propia inspirada en movilidad urbana y no incorpora el escudo ni el logotipo oficial del Concello. El manual municipal vigente exige supervisión y visto bueno del Servicio de Innovación y Desarrollo Tecnológico para usar las marcas municipales; consulta https://www.coruna.gal/web/gl/concello/administracion/imaxe-corporativa?argIdioma=es antes de añadirlas.
+
+
+## Funciones añadidas en v4
+- Iniciar una navegación GPS dentro del mapa después de calcular una ruta ciclista. Requiere HTTPS y permiso de ubicación del navegador.
+- Introducir manualmente un origen para localizar estaciones cercanas y comparar la distancia/tiempo andando mediante el perfil peatonal de OpenStreetMap.
+- La distancia peatonal se calcula para las estaciones candidatas más próximas en línea recta y luego se ordena por recorrido a pie; si el servicio peatonal falla, se informa al usuario.
+
+La navegación es una ayuda visual GPS, no un navegador giro a giro con instrucciones de voz. Mantén atención a la vía y señalización.

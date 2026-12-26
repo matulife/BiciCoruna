@@ -7,7 +7,7 @@ const map=L.map('map',{zoomControl:false}).setView(CITY,13);
 L.control.zoom({position:'bottomright'}).addTo(map);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
 const stationLayer=L.layerGroup().addTo(map), cycleLayer=L.geoJSON(null,{style:{color:'#159c91',weight:4,opacity:.72}}).addTo(map), routeLayer=L.layerGroup().addTo(map), pointLayer=L.layerGroup().addTo(map);
-let stations=[],selectedField='origin',originPoint=null,destPoint=null,currentRoute=null;
+let stations=[],selectedField='origin',originPoint=null,destPoint=null,currentRoute=null,navigationWatch=null,routeCoordinates=[];
 const status=(msg,error=false)=>{$('#status').textContent=msg;$('#status').classList.toggle('error',error)};
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function coordsFromFeature(f){const p=f.properties||{};const c=f.geometry?.coordinates;return c&&c.length>=2?{lat:c[1],lon:c[0]}:null}
@@ -48,8 +48,8 @@ async function calculate(){const a=$('#origin').value.trim(),b=$('#destination')
  const mode=document.querySelector('.mode.active').dataset.mode;let choices=data.routes;let route=choices[0];if(mode==='easy'||mode==='cycle')route=[...choices].sort((x,y)=>x.distance-y.distance)[0];
  currentRoute=route;const line=L.geoJSON(route.geometry,{style:{color:'#0b6b52',weight:6,opacity:.9,lineCap:'round'}}).addTo(routeLayer);map.fitBounds(line.getBounds().pad(.13));
  const km=(route.distance/1000).toFixed(1),mins=Math.max(1,Math.round(route.duration/60));const label=mode==='fast'?'Ruta más rápida disponible':mode==='easy'?'Alternativa más corta':'Ruta ciclista · red oficial visible';
- $('#result').innerHTML=`<div class="result-main"><div><strong>${km} km</strong><span> · ${mins} min aprox.</span></div><span>🚲</span></div><div class="result-detail"><span>⏱ ${mins} min estimados</span><span>↗ ${choices.length} alternativa(s) recibidas</span></div><div class="status">${label}. El perfil ciclista calcula por vías aptas para bicicleta según los datos de OpenStreetMap.</div><a class="external-link" href="https://www.openstreetmap.org/directions?engine=fossgis_osrm_bike&route=${o.lat}%2C${o.lon}%3B${d.lat}%2C${d.lon}" target="_blank" rel="noreferrer">Abrir indicaciones en OpenStreetMap ↗</a>`;
- $('#result').classList.remove('hidden');status('Ruta calculada.');
+ $('#result').innerHTML=`<div class="result-main"><div><strong>${km} km</strong><span> · ${mins} min aprox.</span></div><span>🚲</span></div><div class="result-detail"><span>⏱ ${mins} min estimados</span><span>↗ ${choices.length} alternativa(s) recibidas</span></div><div class="status">${label}. El perfil ciclista calcula por vías aptas para bicicleta según los datos de OpenStreetMap.</div><a class="external-link" href="https://www.openstreetmap.org/directions?engine=fossgis_osrm_bike&route=${o.lat}%2C${o.lon}%3B${d.lat}%2C${d.lon}" target="_blank" rel="noreferrer">Abrir indicaciones en OpenStreetMap ↗</a><button id="startNavigation" class="start-navigation">▶ Iniciar ruta con GPS</button>`;
+ $('#result').classList.remove('hidden');$('#startNavigation').onclick=startNavigation;status('Ruta calculada.');
  }catch(e){status(e.message||'Ha ocurrido un error al calcular la ruta.',true);}finally{$('#routeBtn').disabled=false;$('#routeBtn').innerHTML='Calcular ruta <span>→</span>';}}
 $('#routeBtn').onclick=calculate;
 Promise.allSettled([loadGBFS(),loadCycleways()]).then(results=>{const failures=results.filter(x=>x.status==='rejected');if(stations.length)status(`${stations.length} estaciones cargadas · red ciclable ${results[1].status==='fulfilled'?'disponible':'no disponible'}.`);else status('No se pudieron cargar las estaciones. Puedes probar direcciones igualmente.',true);if(failures.length)console.warn('Fallos de datos abiertos:',failures.map(x=>x.reason));});
@@ -66,3 +66,43 @@ $('#stationDestination').addEventListener('keydown',e=>{if(e.key==='Enter')$('#n
 
 // Navegación inferior optimizada para móvil.
 document.querySelectorAll('.mobile-nav [data-scroll]').forEach(b=>b.addEventListener('click',()=>document.getElementById(b.dataset.scroll)?.scrollIntoView({behavior:'smooth',block:'start'})));
+
+
+// Planificación manual: busca estaciones cercanas al origen y calcula el trayecto a pie.
+async function walkingRoute(from,to){
+ const url=`https://routing.openstreetmap.de/routed-foot/route/v1/driving/${from.lon},${from.lat};${to.lon},${to.lat}?overview=false&steps=false`;
+ const r=await fetch(url);if(!r.ok)throw Error('Servicio de rutas a pie no disponible');const j=await r.json();if(j.code!=='Ok'||!j.routes?.length)throw Error('No hay ruta peatonal disponible');return j.routes[0];
+}
+$('#manualStationSearch').addEventListener('click',async()=>{
+ const q=$('#manualStationOrigin').value.trim();if(!q){status('Escribe desde dónde quieres salir.',true);return;}
+ const btn=$('#manualStationSearch');btn.disabled=true;btn.textContent='…';status(`Localizando ${q} y calculando distancias a pie…`);
+ try{
+  const point=await geocode(q);const types=selectedBikeTypes();if(!types.normal&&!types.electric)throw Error('Selecciona bicicleta normal, eléctrica o ambas.');const candidates=stations.filter(s=>!s.disabled&&stationAvailability(s,types).available).map(s=>({...s,straight:distanceKm(point,{lat:s.lat,lon:s.lon})})).sort((a,b)=>a.straight-b.straight).slice(0,7);
+  if(!candidates.length)throw Error('No hay estaciones disponibles en los datos cargados.');
+  const routes=await Promise.all(candidates.map(async s=>{try{const r=await walkingRoute(point,{lat:s.lat,lon:s.lon});return{...s,walkDistance:r.distance,walkDuration:r.duration};}catch{return null;}}));
+  const sorted=routes.filter(Boolean).sort((a,b)=>a.walkDistance-b.walkDistance).slice(0,5);const box=$('#nearestResults');box.classList.remove('hidden');
+  if(!sorted.length){box.innerHTML='<p class="nearest-empty">No se pudieron calcular rutas a pie. Comprueba la conexión e inténtalo de nuevo.</p>';return;}
+  box.innerHTML=`<div class="nearest-title">Estaciones más cercanas a pie desde ${esc(point.label.split(',')[0])}</div>`+sorted.map((s,i)=>`<button class="nearest-item" data-walk-station="${esc(s.id)}"><span><b>${i+1}. ${esc(s.name)}</b><small>🚶 ${Math.max(1,Math.round(s.walkDuration/60))} min andando · ${stationAvailability(s,types).labels.join(' · ')}</small></span><span class="nearest-distance">${s.walkDistance<1000?Math.round(s.walkDistance)+' m':(s.walkDistance/1000).toFixed(1)+' km'}</span></button>`).join('');
+  box.querySelectorAll('[data-walk-station]').forEach(el=>el.onclick=()=>{const s=stations.find(x=>x.id===el.dataset.walkStation);if(!s)return;$('#origin').value=point.label;$('#destination').value=s.name;originPoint=point;map.setView([s.lat,s.lon],16);s.marker?.openPopup();});
+  pointLayer.clearLayers();pin(point,'#e17c45');map.setView([point.lat,point.lon],15);status('Distancias peatonales calculadas. Toca una estación para usarla en tu planificación.');
+ }catch(e){status(e.message||'No se pudo calcular la estación más cercana.',true);}finally{btn.disabled=false;btn.textContent='Buscar';}
+});
+$('#manualStationOrigin').addEventListener('keydown',e=>{if(e.key==='Enter')$('#manualStationSearch').click();});
+
+// Navegación GPS dentro de la aplicación. La ruta se calcula antes con el perfil ciclista.
+function nearestRouteProgress(lat,lon){let best={distance:Infinity,index:0};for(let i=0;i<routeCoordinates.length;i++){const c=routeCoordinates[i];const d=distanceKm({lat,lon},{lat:c[1],lon:c[0]})*1000;if(d<best.distance)best={distance:d,index:i};}return best;}
+function startNavigation(){
+ if(!currentRoute?.geometry?.coordinates?.length){status('Primero calcula una ruta.',true);return;}
+ if(!navigator.geolocation){status('Este navegador no permite navegación GPS.',true);return;}
+ routeCoordinates=currentRoute.geometry.coordinates;$('#navigationPanel').classList.remove('hidden');$('#navigationMessage').textContent='Solicitando permiso de ubicación…';
+ $('#startNavigation').disabled=true;
+ navigationWatch=navigator.geolocation.watchPosition(pos=>{
+  const {latitude,longitude,accuracy}=pos.coords;const progress=nearestRouteProgress(latitude,longitude);const remaining=routeCoordinates.length-progress.index;const end=routeCoordinates[routeCoordinates.length-1];const toEnd=distanceKm({lat:latitude,lon:longitude},{lat:end[1],lon:end[0]});
+  $('#navigationMessage').textContent=toEnd<0.035?'¡Has llegado a tu destino!':`Continúa por la ruta · ${toEnd.toFixed(2)} km aproximadamente hasta el destino.`;
+  $('#navigationAccuracy').textContent=`Precisión GPS: ±${Math.round(accuracy)} m${progress.distance>80?' · Atención: parece que te has alejado de la ruta.':''}`;
+  if(!window.userGpsMarker){window.userGpsMarker=L.circleMarker([latitude,longitude],{radius:8,color:'#fff',weight:3,fillColor:'#147de0',fillOpacity:1}).addTo(map);}else window.userGpsMarker.setLatLng([latitude,longitude]);
+  map.setView([latitude,longitude],17,{animate:true});
+ },err=>{$('#navigationMessage').textContent=err.code===1?'Permiso de ubicación denegado. Actívalo en Ajustes > Safari > Ubicación.':'No se recibe señal GPS. Comprueba la ubicación y vuelve a intentarlo.';$('#startNavigation').disabled=false;},{enableHighAccuracy:true,maximumAge:2000,timeout:15000});
+}
+function stopNavigation(){if(navigationWatch!==null){navigator.geolocation.clearWatch(navigationWatch);navigationWatch=null;}$('#navigationPanel').classList.add('hidden');const b=$('#startNavigation');if(b)b.disabled=false;if(window.userGpsMarker){map.removeLayer(window.userGpsMarker);window.userGpsMarker=null;}status('Navegación finalizada.');}
+$('#stopNavigation').addEventListener('click',stopNavigation);

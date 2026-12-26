@@ -35,6 +35,11 @@
           <label for="stationDestination">Estación más cercana a mi destino</label>
           <div class="destination-input"><input id="stationDestination" placeholder="Ej. Marineda City, Riazor…" autocomplete="off"><button id="nearestDestinationBtn" aria-label="Buscar estación cercana">Buscar</button></div><div class="search-hint">Busca comercios, centros comerciales, calles o direcciones.</div><div id="placeChoices" class="place-choices hidden"></div>
         </div>
+        <div class="destination-finder manual-station-finder">
+          <label for="manualStationOrigin">¿Desde dónde quieres salir?</label>
+          <div class="destination-input"><input id="manualStationOrigin" placeholder="Ej. Plaza de Pontevedra, mi hotel…" autocomplete="off"><button id="manualStationSearch">Buscar</button></div>
+          <div class="search-hint">Calcula a pie cuánto tardarías hasta las estaciones cercanas, aunque no podamos usar tu GPS.</div>
+        </div>
         <div id="nearestResults" class="nearest-results hidden" aria-live="polite"></div>
       </section>
       <div class="field-group">
@@ -61,6 +66,7 @@
       <button id="routeBtn" class="primary-btn">Calcular ruta <span>→</span></button>
       <div id="status" class="status" role="status">Cargando estaciones y mapa…</div>
       <div id="result" class="result hidden"></div>
+      <div id="navigationPanel" class="navigation-panel hidden" aria-live="polite"><div class="navigation-top"><b>🚲 Navegación activa</b><button id="stopNavigation" class="text-btn">Finalizar</button></div><div id="navigationMessage">Esperando señal GPS…</div><small id="navigationAccuracy"></small></div>
       <div class="data-note">Datos de estaciones y red ciclable: fuentes públicas. Las rutas son orientativas; comprueba siempre la señalización y las condiciones del tráfico.</div>
     </section>
     <section class="map-panel" id="mapSection"><div class="map-label">MAPA EN DIRECTO <span>· A CORUÑA</span></div><div id="map"></div><div class="map-legend"><span><i class="legend-bike"></i> Estación BiciCoruña</span><span><i class="legend-lane"></i> Vía ciclable</span></div><button id="mapReset" class="map-reset">Centrar A Coruña</button></section>
