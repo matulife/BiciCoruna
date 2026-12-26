@@ -19,6 +19,20 @@
   <main class="layout">
     <section class="panel">
       <div class="intro"><span class="eyebrow">MUÉVETE EN BICI</span><h1>Tu ruta, a tu manera.</h1><p>Planifica trayectos entre estaciones o desde cualquier punto de A Coruña.</p></div>
+      <section class="finder-card" aria-labelledby="finderTitle">
+        <div class="finder-heading"><div><span class="eyebrow">BICORUÑA A TU ALCANCE</span><h2 id="finderTitle">Encuentra tu estación</h2></div><span class="finder-icon">⌖</span></div>
+        <div class="bike-filters">
+          <span class="filter-caption">¿Qué tipo de bicicleta buscas?</span>
+          <label class="check-row"><input type="checkbox" id="filterNormal" checked> Bicicleta normal</label>
+          <label class="check-row"><input type="checkbox" id="filterElectric" checked> Bicicleta eléctrica</label>
+        </div>
+        <button id="nearestMeBtn" class="finder-btn">◎ Estación más cercana a mí</button>
+        <div class="destination-finder">
+          <label for="stationDestination">Estación más cercana a mi destino</label>
+          <div class="destination-input"><input id="stationDestination" placeholder="Dirección, lugar o destino…" autocomplete="off"><button id="nearestDestinationBtn" aria-label="Buscar estación cercana">Buscar</button></div>
+        </div>
+        <div id="nearestResults" class="nearest-results hidden" aria-live="polite"></div>
+      </section>
       <div class="field-group">
         <label for="origin">Punto de salida</label>
         <div class="input-wrap"><span class="dot origin-dot"></span><input id="origin" list="originSuggestions" placeholder="Estación, calle o lugar…" autocomplete="off"><datalist id="originSuggestions"></datalist><button class="clear-btn" data-clear="origin" aria-label="Borrar salida">×</button></div>
