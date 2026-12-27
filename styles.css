@@ -52,3 +52,15 @@ body{background:var(--bg);color:var(--ink)}
 :root[data-theme="dark"] .icon-btn{background:#3a443d;border-color:#536055;color:#e7ece5}
 :root[data-theme="dark"] .navigation-panel{background:#34463a;border-color:#526b57;color:#e0ebe0}
 :root[data-theme="dark"] footer,:root[data-theme="dark"] .data-note{color:#9eaa9f}
+
+/* BiciCoruña v7 */
+.language-globe{width:17px;height:17px;fill:none;stroke:#789487;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-right:4px;flex:none}
+.station-actions{display:flex;gap:6px;margin-top:9px}
+.station-actions button{border:0;border-radius:8px;padding:7px 9px;background:#eaf1e8;color:#557663;font:800 10px 'DM Sans';cursor:pointer}
+.gps-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:13px}
+.gps-link{display:block;text-align:center;padding:12px 8px;border-radius:11px;background:#718f7d;color:#fff;text-decoration:none;font-size:11px;font-weight:900}
+.gps-link.secondary{background:#eaf1e8;color:#557663;border:1px solid #dce7dc}
+.mobile-nav button img{width:27px;height:27px;object-fit:contain;border-radius:7px}
+.mobile-nav button{color:#60796b}
+:root[data-theme="dark"] .station-actions button,:root[data-theme="dark"] .gps-link.secondary{background:#405348;color:#e1eee0;border-color:#5b725f}
+@media(max-width:850px){.gps-actions{grid-template-columns:1fr 1fr}.mobile-nav button img{width:25px;height:25px}}

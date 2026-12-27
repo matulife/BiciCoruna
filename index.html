@@ -8,17 +8,18 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="BiciCoruña" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
   <meta name="description" content="Planifica rutas en bicicleta por A Coruña con estaciones BiciCoruña y red ciclable." />
   <title>BiciCoruña Planner</title>
   <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="icon" href="icon-192.png" type="image/png" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header class="topbar">
-    <div class="brand"><img class="brand-icon" src="icon.svg" alt=""/><div><strong>BiciCoruña</strong><small>PLANNER · A CORUÑA</small></div></div><div class="brand-subtitle">Pedalea la ciudad</div>
-    <div class="header-tools"><div class="language-picker" aria-label="Idioma"><span aria-hidden="true">🌐</span><button class="lang-btn active" data-lang="es">ES</button><button class="lang-btn" data-lang="gl">GL</button><button class="lang-btn" data-lang="en">EN</button><button class="lang-btn" data-lang="de">AL</button><button class="lang-btn" data-lang="fr">FR</button></div><button id="themeToggle" class="icon-btn theme-toggle" title="Modo oscuro" aria-label="Activar modo oscuro">☾</button><button id="installApp" class="install-btn" title="Instalar aplicación">＋ <span>Instalar</span></button></div>
+    <div class="brand"><img class="brand-icon" src="icon-192.png" alt=""/><div><strong>BiciCoruña</strong><small>PLANNER · A CORUÑA</small></div></div><div class="brand-subtitle">Pedalea la ciudad</div>
+    <div class="header-tools"><div class="language-picker" aria-label="Idioma"><svg class="language-globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><button class="lang-btn active" data-lang="es">ES</button><button class="lang-btn" data-lang="gl">GL</button><button class="lang-btn" data-lang="en">EN</button><button class="lang-btn" data-lang="de">AL</button><button class="lang-btn" data-lang="fr">FR</button></div><button id="themeToggle" class="icon-btn theme-toggle" title="Modo oscuro" aria-label="Activar modo oscuro">☾</button><button id="installApp" class="install-btn" title="Instalar aplicación">＋ <span>Instalar</span></button></div>
     <button id="locateBtn" class="icon-btn" title="Usar mi ubicación" aria-label="Usar mi ubicación">◎</button>
   </header>
   <main class="layout">
@@ -56,25 +57,18 @@
         </div>
       </div>
       <div class="options">
-        <div class="section-label">¿QUÉ TIPO DE RUTA PREFIERES?</div>
-        <div class="route-modes" role="group" aria-label="Preferencia de ruta">
-          <button class="mode active" data-mode="fast"><span>⚡</span><b>Rápida</b><small>Prioriza tiempo</small></button>
-          <button class="mode" data-mode="easy"><span>🌿</span><b>Tranquila</b><small>Alternativas suaves</small></button>
-          <button class="mode" data-mode="cycle"><span>🚲</span><b>Carril bici</b><small>Ver red ciclable</small></button>
-        </div>
         <label class="check-row"><input type="checkbox" id="showStations" checked> Mostrar estaciones BiciCoruña</label>
         <label class="check-row"><input type="checkbox" id="showCycleways" checked> Mostrar red ciclable oficial</label>
       </div>
       <button id="routeBtn" class="primary-btn"><span data-i18n="calculate">Calcular ruta</span> <span>→</span></button>
       <div id="status" class="status" role="status">Cargando estaciones y mapa…</div>
       <div id="result" class="result hidden"></div>
-      <div id="navigationPanel" class="navigation-panel hidden" aria-live="polite"><div class="navigation-top"><b>🚲 Navegación activa</b><button id="stopNavigation" class="text-btn">Finalizar</button></div><div id="navigationMessage">Esperando señal GPS…</div><small id="navigationAccuracy"></small></div>
       <div class="data-note">Datos de estaciones y red ciclable: fuentes públicas. Las rutas son orientativas; comprueba siempre la señalización y las condiciones del tráfico.</div>
     </section>
     <section class="map-panel" id="mapSection"><div class="map-label" data-i18n="mapLabel">MAPA EN DIRECTO · A CORUÑA</div><div id="map"></div><div class="map-legend"><span><i class="legend-bike"></i> Estación BiciCoruña</span><span><i class="legend-lane"></i> Vía ciclable</span></div><button id="mapReset" class="map-reset">Centrar A Coruña</button></section>
   </main>
   <div id="stationModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-card"><div class="modal-head"><div><span class="eyebrow">BICICORUÑA</span><h2 id="modalTitle">Elige una estación</h2></div><button id="closeModal" class="icon-btn">×</button></div><input id="stationSearch" class="station-search" placeholder="Buscar estación…"><div id="stationList" class="station-list"></div></div></div>
-  <nav class="mobile-nav" aria-label="Navegación"><button data-scroll="finderTitle"><span>⌖</span>Estaciones</button><button data-scroll="origin"><span>↗</span>Planificar</button><button data-scroll="mapSection"><span>▧</span>Mapa</button></nav><footer><span class="footer-mark">A</span><span>Proyecto independiente · Datos públicos</span> · <a href="https://www.coruna.gal/bicicoruna/es" target="_blank" rel="noreferrer">BiciCoruña</a></footer>
+  <nav class="mobile-nav" aria-label="Navegación"><button data-scroll="finderTitle"><img src="nav-estaciones.svg" alt=""/>Estaciones</button><button data-scroll="origin"><img src="nav-planificar.svg" alt=""/>Planificar</button><button data-scroll="mapSection"><img src="nav-mapa.webp" alt=""/>Mapa</button></nav><footer><span class="footer-mark">A</span><span>Proyecto independiente · Datos públicos</span> · <a href="https://www.coruna.gal/bicicoruna/es" target="_blank" rel="noreferrer">BiciCoruña</a></footer>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="app.js"></script>
 </body>
