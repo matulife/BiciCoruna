@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-  <meta name="theme-color" content="#071b2b" />
+  <meta name="theme-color" content="#ffffff" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="BiciCoruña" />
@@ -18,40 +18,42 @@
 <body>
   <header class="topbar">
     <div class="brand"><img class="brand-icon" src="icon.svg" alt=""/><div><strong>BiciCoruña</strong><small>PLANNER · A CORUÑA</small></div></div><div class="brand-subtitle">Pedalea la ciudad</div>
+    <label class="language-picker" aria-label="Idioma"><span>🌐</span><select id="languageSelect"><option value="es">ES</option><option value="gl">GL</option><option value="en">EN</option><option value="de">AL</option><option value="fr">FR</option></select></label>
     <button id="locateBtn" class="icon-btn" title="Usar mi ubicación" aria-label="Usar mi ubicación">◎</button>
   </header>
   <main class="layout">
     <section class="panel">
-      <div class="intro"><span class="eyebrow">A CORUÑA SOBRE RUEDAS</span><h1>Muévete a tu ritmo<span>.</span></h1><p>Encuentra una bici, descubre tu estación o prepara tu próximo trayecto.</p></div>
+      <div class="intro"><span class="eyebrow">A CORUÑA SOBRE RUEDAS</span><h1><span class="intro-title" data-i18n="introTitle">Muévete a tu ritmo</span><span>.</span></h1><p data-i18n="introText">Encuentra una bici, descubre tu estación o prepara tu próximo trayecto.</p></div>
       <section class="finder-card" aria-labelledby="finderTitle">
-        <div class="finder-heading"><div><span class="eyebrow">BICORUÑA A TU ALCANCE</span><h2 id="finderTitle">Encuentra tu estación</h2></div><span class="finder-icon">⌖</span></div>
+        <div class="finder-heading"><div><span class="eyebrow" data-i18n="finderEyebrow">BICORUÑA A TU ALCANCE</span><h2 id="finderTitle" data-i18n="nearestStation">Estación más cercana</h2></div><span class="finder-icon">⌖</span></div>
         <div class="bike-filters">
-          <span class="filter-caption">¿Qué tipo de bicicleta buscas?</span>
-          <label class="check-row"><input type="checkbox" id="filterNormal" checked> Bicicleta normal</label>
-          <label class="check-row"><input type="checkbox" id="filterElectric" checked> Bicicleta eléctrica</label>
+          <span class="filter-caption" data-i18n="bikeTypeQuestion">¿Qué tipo de bicicleta buscas?</span>
+          <label class="check-row"><input type="checkbox" id="filterNormal" checked> <span data-i18n="normalBike">Bicicleta no eléctrica</span></label>
+          <label class="check-row"><input type="checkbox" id="filterElectric" checked> <span data-i18n="electricBike">Bicicleta eléctrica</span></label>
         </div>
-        <button id="nearestMeBtn" class="finder-btn">◎ Estación más cercana a mí</button>
-        <div class="destination-finder">
-          <label for="stationDestination">Estación más cercana a mi destino</label>
-          <div class="destination-input"><input id="stationDestination" placeholder="Ej. Marineda City, Riazor…" autocomplete="off"><button id="nearestDestinationBtn" aria-label="Buscar estación cercana">Buscar</button></div><div class="search-hint">Busca comercios, centros comerciales, calles o direcciones.</div><div id="placeChoices" class="place-choices hidden"></div>
-        </div>
-        <div class="destination-finder manual-station-finder">
-          <label for="manualStationOrigin">¿Desde dónde quieres salir?</label>
-          <div class="destination-input"><input id="manualStationOrigin" placeholder="Ej. Plaza de Pontevedra, mi hotel…" autocomplete="off"><button id="manualStationSearch">Buscar</button></div>
-          <div class="search-hint">Calcula a pie cuánto tardarías hasta las estaciones cercanas, aunque no podamos usar tu GPS.</div>
-        </div>
+        <button id="nearestMeBtn" class="finder-btn" data-i18n="nearestMe">◎ Estación más cercana a mí</button>
         <div id="nearestResults" class="nearest-results hidden" aria-live="polite"></div>
       </section>
       <div class="field-group">
-        <label for="origin">Punto de salida</label>
+        <label for="origin" data-i18n="originLabel">Punto de salida</label>
         <div class="input-wrap"><span class="dot origin-dot"></span><input id="origin" list="originSuggestions" placeholder="Estación, calle o lugar…" autocomplete="off"><datalist id="originSuggestions"></datalist><button class="clear-btn" data-clear="origin" aria-label="Borrar salida">×</button></div>
-        <div class="field-actions"><button id="originStation" class="text-btn">Elegir estación</button><button id="useLocation" class="text-btn">Mi ubicación</button></div>
+        <div class="field-actions"><button id="originStation" class="text-btn" data-i18n="chooseStation">Elegir estación</button><button id="useLocation" class="text-btn" data-i18n="myLocation">Mi ubicación</button></div>
+        <div class="destination-finder manual-station-finder">
+          <label for="manualStationOrigin" data-i18n="manualOrigin">¿Desde dónde quieres salir?</label>
+          <div class="destination-input"><input id="manualStationOrigin" placeholder="Escribe una dirección o lugar…" autocomplete="off"><button id="manualStationSearch" data-i18n="search">Buscar</button></div>
+          <div class="search-hint" data-i18n="walkHint">Si no quieres usar el GPS, escribe tu salida y calcularemos a pie la estación más cercana.</div>
+        </div>
       </div>
       <div class="swap-row"><div class="route-line"></div><button id="swapBtn" class="swap-btn" title="Intercambiar origen y destino">⇅</button></div>
       <div class="field-group">
-        <label for="destination">Punto de llegada</label>
+        <label for="destination" data-i18n="destinationLabel">Punto de llegada</label>
         <div class="input-wrap"><span class="dot dest-dot"></span><input id="destination" list="destSuggestions" placeholder="Estación, calle o lugar…" autocomplete="off"><datalist id="destSuggestions"></datalist><button class="clear-btn" data-clear="destination" aria-label="Borrar destino">×</button></div>
-        <div class="field-actions"><button id="destStation" class="text-btn">Elegir estación</button></div>
+        <div class="field-actions"><button id="destStation" class="text-btn" data-i18n="chooseStation">Elegir estación</button></div>
+        <div class="destination-finder">
+          <label for="stationDestination" data-i18n="nearestDestination">Estación más cercana a mi destino</label>
+          <div class="destination-input"><input id="stationDestination" placeholder="Ej. Marineda City, Riazor…" autocomplete="off"><button id="nearestDestinationBtn" data-i18n="search">Buscar</button></div>
+          <div class="search-hint" data-i18n="destinationHint">Escribe un lugar y encuentra las estaciones próximas con bicicletas disponibles.</div><div id="placeChoices" class="place-choices hidden"></div>
+        </div>
       </div>
       <div class="options">
         <div class="section-label">¿QUÉ TIPO DE RUTA PREFIERES?</div>
@@ -63,13 +65,13 @@
         <label class="check-row"><input type="checkbox" id="showStations" checked> Mostrar estaciones BiciCoruña</label>
         <label class="check-row"><input type="checkbox" id="showCycleways" checked> Mostrar red ciclable oficial</label>
       </div>
-      <button id="routeBtn" class="primary-btn">Calcular ruta <span>→</span></button>
+      <button id="routeBtn" class="primary-btn"><span data-i18n="calculate">Calcular ruta</span> <span>→</span></button>
       <div id="status" class="status" role="status">Cargando estaciones y mapa…</div>
       <div id="result" class="result hidden"></div>
       <div id="navigationPanel" class="navigation-panel hidden" aria-live="polite"><div class="navigation-top"><b>🚲 Navegación activa</b><button id="stopNavigation" class="text-btn">Finalizar</button></div><div id="navigationMessage">Esperando señal GPS…</div><small id="navigationAccuracy"></small></div>
       <div class="data-note">Datos de estaciones y red ciclable: fuentes públicas. Las rutas son orientativas; comprueba siempre la señalización y las condiciones del tráfico.</div>
     </section>
-    <section class="map-panel" id="mapSection"><div class="map-label">MAPA EN DIRECTO <span>· A CORUÑA</span></div><div id="map"></div><div class="map-legend"><span><i class="legend-bike"></i> Estación BiciCoruña</span><span><i class="legend-lane"></i> Vía ciclable</span></div><button id="mapReset" class="map-reset">Centrar A Coruña</button></section>
+    <section class="map-panel" id="mapSection"><div class="map-label" data-i18n="mapLabel">MAPA EN DIRECTO · A CORUÑA</div><div id="map"></div><div class="map-legend"><span><i class="legend-bike"></i> Estación BiciCoruña</span><span><i class="legend-lane"></i> Vía ciclable</span></div><button id="mapReset" class="map-reset">Centrar A Coruña</button></section>
   </main>
   <div id="stationModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-card"><div class="modal-head"><div><span class="eyebrow">BICICORUÑA</span><h2 id="modalTitle">Elige una estación</h2></div><button id="closeModal" class="icon-btn">×</button></div><input id="stationSearch" class="station-search" placeholder="Buscar estación…"><div id="stationList" class="station-list"></div></div></div>
   <nav class="mobile-nav" aria-label="Navegación"><button data-scroll="finderTitle"><span>⌖</span>Estaciones</button><button data-scroll="origin"><span>↗</span>Planificar</button><button data-scroll="mapSection"><span>▧</span>Mapa</button></nav><footer><span class="footer-mark">A</span><span>Proyecto independiente · Datos públicos</span> · <a href="https://www.coruna.gal/bicicoruna/es" target="_blank" rel="noreferrer">BiciCoruña</a></footer>

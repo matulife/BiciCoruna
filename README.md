@@ -66,3 +66,9 @@ La aplicación usa una identidad propia inspirada en movilidad urbana y no incor
 - La distancia peatonal se calcula para las estaciones candidatas más próximas en línea recta y luego se ordena por recorrido a pie; si el servicio peatonal falla, se informa al usuario.
 
 La navegación es una ayuda visual GPS, no un navegador giro a giro con instrucciones de voz. Mantén atención a la vía y señalización.
+
+## Versión 5
+- La ficha emergente de cada estación muestra el desglose de bicicletas no eléctricas y eléctricas cuando el servicio GBFS publica ese dato.
+- Se reorganizó el panel: estación más cercana, punto de salida y punto de llegada.
+- Se añadió selector de idioma: español, gallego, inglés, alemán y francés.
+- Nueva cabecera blanca con skyline lineal inspirado en A Coruña y paleta pastel.
