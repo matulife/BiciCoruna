@@ -36,25 +36,19 @@
         <div id="nearestResults" class="nearest-results hidden" aria-live="polite"></div>
       </section>
       <div class="field-group">
-        <label for="origin" data-i18n="originLabel">Punto de salida</label>
+        <label for="origin" data-i18n="originLabel">Punto de salida · escribe una estación, calle o lugar</label>
         <div class="input-wrap"><span class="dot origin-dot"></span><input id="origin" list="originSuggestions" placeholder="Estación, calle o lugar…" autocomplete="off"><datalist id="originSuggestions"></datalist><button class="clear-btn" data-clear="origin" aria-label="Borrar salida">×</button></div>
         <div class="field-actions"><button id="originStation" class="text-btn" data-i18n="chooseStation">Elegir estación</button><button id="useLocation" class="text-btn" data-i18n="myLocation">Mi ubicación</button></div>
-        <div class="destination-finder manual-station-finder">
-          <label for="manualStationOrigin" data-i18n="manualOrigin">¿Desde dónde quieres salir?</label>
-          <div class="destination-input"><input id="manualStationOrigin" placeholder="Escribe una dirección o lugar…" autocomplete="off"><button id="manualStationSearch" data-i18n="search">Buscar</button></div>
-          <div class="search-hint" data-i18n="walkHint">Escribe una dirección o lugar y elige una sugerencia. Después selecciona la estación que será tu punto de salida.</div><div id="originPlaceChoices" class="place-choices hidden" aria-live="polite"></div>
-        </div>
+        <div id="originPlaceChoices" class="place-choices hidden" aria-live="polite"></div>
+        <div id="originStationChoices" class="nearest-results hidden" aria-live="polite"></div>
       </div>
       <div class="swap-row"><div class="route-line"></div><button id="swapBtn" class="swap-btn" title="Intercambiar origen y destino">⇅</button></div>
       <div class="field-group">
-        <label for="destination" data-i18n="destinationLabel">Punto de llegada</label>
+        <label for="destination" data-i18n="destinationLabel">Punto de llegada · escribe una estación, calle o lugar</label>
         <div class="input-wrap"><span class="dot dest-dot"></span><input id="destination" list="destSuggestions" placeholder="Estación, calle o lugar…" autocomplete="off"><datalist id="destSuggestions"></datalist><button class="clear-btn" data-clear="destination" aria-label="Borrar destino">×</button></div>
         <div class="field-actions"><button id="destStation" class="text-btn" data-i18n="chooseStation">Elegir estación</button></div>
-        <div class="destination-finder">
-          <label for="stationDestination" data-i18n="nearestDestination">Estación más cercana a mi destino</label>
-          <div class="destination-input"><input id="stationDestination" placeholder="Ej. Marineda City, Riazor…" autocomplete="off"><button id="nearestDestinationBtn" data-i18n="search">Buscar</button></div>
-          <div class="search-hint" data-i18n="destinationHint">Escribe una calle o lugar y selecciona una sugerencia para ver las estaciones próximas.</div><div id="placeChoices" class="place-choices hidden" aria-live="polite"></div>
-        </div>
+        <div id="destPlaceChoices" class="place-choices hidden" aria-live="polite"></div>
+        <div id="destStationChoices" class="nearest-results hidden" aria-live="polite"></div>
       </div>
       <div class="options">
         <label class="check-row"><input type="checkbox" id="showStations" checked> Mostrar estaciones BiciCoruña</label>
