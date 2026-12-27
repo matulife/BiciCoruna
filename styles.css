@@ -64,3 +64,6 @@ body{background:var(--bg);color:var(--ink)}
 .mobile-nav button{color:#60796b}
 :root[data-theme="dark"] .station-actions button,:root[data-theme="dark"] .gps-link.secondary{background:#405348;color:#e1eee0;border-color:#5b725f}
 @media(max-width:850px){.gps-actions{grid-template-columns:1fr 1fr}.mobile-nav button img{width:25px;height:25px}}
+
+/* Navegación: solo se muestran recursos gráficos suministrados en el proyecto. */
+.mobile-nav button img{width:27px;height:27px;object-fit:contain;border-radius:7px}

@@ -18,7 +18,7 @@
 </head>
 <body>
   <header class="topbar">
-    <div class="brand"><img class="brand-icon" src="icon-192.png" alt=""/><div><strong>BiciCoruña</strong><small>PLANNER · A CORUÑA</small></div></div><div class="brand-subtitle">Pedalea la ciudad</div>
+    <div class="brand"><img class="brand-icon" src="Logo%20beige.webp" alt=""/><div><strong>BiciCoruña</strong><small>PLANNER · A CORUÑA</small></div></div><div class="brand-subtitle">Pedalea la ciudad</div>
     <div class="header-tools"><div class="language-picker" aria-label="Idioma"><svg class="language-globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><button class="lang-btn active" data-lang="es">ES</button><button class="lang-btn" data-lang="gl">GL</button><button class="lang-btn" data-lang="en">EN</button><button class="lang-btn" data-lang="de">AL</button><button class="lang-btn" data-lang="fr">FR</button></div><button id="themeToggle" class="icon-btn theme-toggle" title="Modo oscuro" aria-label="Activar modo oscuro">☾</button><button id="installApp" class="install-btn" title="Instalar aplicación">＋ <span>Instalar</span></button></div>
     <button id="locateBtn" class="icon-btn" title="Usar mi ubicación" aria-label="Usar mi ubicación">◎</button>
   </header>
@@ -42,7 +42,7 @@
         <div class="destination-finder manual-station-finder">
           <label for="manualStationOrigin" data-i18n="manualOrigin">¿Desde dónde quieres salir?</label>
           <div class="destination-input"><input id="manualStationOrigin" placeholder="Escribe una dirección o lugar…" autocomplete="off"><button id="manualStationSearch" data-i18n="search">Buscar</button></div>
-          <div class="search-hint" data-i18n="walkHint">Si no quieres usar el GPS, escribe tu salida y calcularemos a pie la estación más cercana.</div>
+          <div class="search-hint" data-i18n="walkHint">Escribe una dirección o lugar y elige una sugerencia. Después selecciona la estación que será tu punto de salida.</div><div id="originPlaceChoices" class="place-choices hidden" aria-live="polite"></div>
         </div>
       </div>
       <div class="swap-row"><div class="route-line"></div><button id="swapBtn" class="swap-btn" title="Intercambiar origen y destino">⇅</button></div>
@@ -53,7 +53,7 @@
         <div class="destination-finder">
           <label for="stationDestination" data-i18n="nearestDestination">Estación más cercana a mi destino</label>
           <div class="destination-input"><input id="stationDestination" placeholder="Ej. Marineda City, Riazor…" autocomplete="off"><button id="nearestDestinationBtn" data-i18n="search">Buscar</button></div>
-          <div class="search-hint" data-i18n="destinationHint">Escribe un lugar y encuentra las estaciones próximas con bicicletas disponibles.</div><div id="placeChoices" class="place-choices hidden"></div>
+          <div class="search-hint" data-i18n="destinationHint">Escribe una calle o lugar y selecciona una sugerencia para ver las estaciones próximas.</div><div id="placeChoices" class="place-choices hidden" aria-live="polite"></div>
         </div>
       </div>
       <div class="options">
@@ -68,7 +68,7 @@
     <section class="map-panel" id="mapSection"><div class="map-label" data-i18n="mapLabel">MAPA EN DIRECTO · A CORUÑA</div><div id="map"></div><div class="map-legend"><span><i class="legend-bike"></i> Estación BiciCoruña</span><span><i class="legend-lane"></i> Vía ciclable</span></div><button id="mapReset" class="map-reset">Centrar A Coruña</button></section>
   </main>
   <div id="stationModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-card"><div class="modal-head"><div><span class="eyebrow">BICICORUÑA</span><h2 id="modalTitle">Elige una estación</h2></div><button id="closeModal" class="icon-btn">×</button></div><input id="stationSearch" class="station-search" placeholder="Buscar estación…"><div id="stationList" class="station-list"></div></div></div>
-  <nav class="mobile-nav" aria-label="Navegación"><button data-scroll="finderTitle"><img src="nav-estaciones.svg" alt=""/>Estaciones</button><button data-scroll="origin"><img src="nav-planificar.svg" alt=""/>Planificar</button><button data-scroll="mapSection"><img src="nav-mapa.webp" alt=""/>Mapa</button></nav><footer><span class="footer-mark">A</span><span>Proyecto independiente · Datos públicos</span> · <a href="https://www.coruna.gal/bicicoruna/es" target="_blank" rel="noreferrer">BiciCoruña</a></footer>
+  <nav class="mobile-nav" aria-label="Navegación"><button data-scroll="finderTitle">Estaciones</button><button data-scroll="origin">Planificar</button><button data-scroll="mapSection"><img src="Mapa.webp" alt=""/>Mapa</button></nav><footer><span class="footer-mark">A</span><span>Proyecto independiente · Datos públicos</span> · <a href="https://www.coruna.gal/bicicoruna/es" target="_blank" rel="noreferrer">BiciCoruña</a></footer>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="app.js"></script>
 </body>

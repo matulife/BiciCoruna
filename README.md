@@ -50,3 +50,10 @@ Abre `http://localhost:8080`. No abras `index.html` directamente como archivo: p
 - Mapa base: OpenStreetMap.
 
 La distancia y el tiempo son estimaciones. Los servicios externos y la disponibilidad de bicicletas pueden variar. La app no desbloquea bicicletas ni sustituye la aplicación oficial de BiciCoruña.
+
+
+## Versión 8
+- Autocompletado de lugares en origen y destino al escribir (con sugerencias seleccionables).
+- Al elegir estación cercana al origen, se asigna a Punto de salida.
+- Al elegir estación cercana al destino, se asigna a Punto de llegada y se priorizan estaciones con anclajes libres.
+- Se usa el archivo Logo beige.webp como marca y Mapa.webp para el acceso Mapa. No se incluyen iconos inventados para Estaciones y Planificar porque esos dos archivos gráficos no estaban en los recursos recibidos.
