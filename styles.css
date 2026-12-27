@@ -67,3 +67,4 @@ body{background:var(--bg);color:var(--ink)}
 
 /* Navegación: solo se muestran recursos gráficos suministrados en el proyecto. */
 .mobile-nav button img{width:27px;height:27px;object-fit:contain;border-radius:7px}
+.nearest-note{margin:8px 2px 2px;color:var(--muted,#718078);font-size:.78rem;line-height:1.4}
