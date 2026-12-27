@@ -5,18 +5,50 @@
 
 .manual-station-finder{border-top:1px solid #d6e9e9;padding-top:13px}.start-navigation{display:block;width:100%;margin-top:13px;border:0;border-radius:13px;padding:14px;background:linear-gradient(100deg,#087e68,#10a68e);color:white;font-size:13px;font-weight:900;cursor:pointer;box-shadow:0 7px 18px #087e6830}.start-navigation:disabled{opacity:.55}.navigation-panel{margin-top:14px;padding:14px;border:1px solid #9de0d1;background:#eafaf5;border-radius:15px;color:#124c42;font-size:12px;line-height:1.5}.navigation-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px}.navigation-panel small{display:block;color:#567c73;margin-top:5px}.navigation-panel .text-btn{color:#a34835}
 
-/* Versión 5: cabecera clara con skyline y paleta pastel */
-:root{--bg:#f7f5ef;--line:#e9e7df;--mint:#f0f5ee}
-body{background:var(--bg)}
-.topbar{background:#fff;color:var(--navy);box-shadow:0 4px 22px #263b4a12;border-bottom:1px solid #e8e7e1;isolation:isolate;overflow:hidden}
-.topbar::after{content:"";position:absolute;z-index:-1;right:80px;bottom:0;width:min(58vw,760px);height:68px;opacity:.72;background-repeat:no-repeat;background-position:right bottom;background-size:contain;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 110' fill='none' stroke='%23d9e3e3' stroke-width='2'%3E%3Cpath d='M4 104H896 M15 104V75h38V54h12V35h7v19h15v50 M53 75h25 M89 104V66h35V49h8v-9h9v9h22v55 M124 66v-17 M145 49V32h9v17 M172 104V78h25V57h7V43h8v14h18v47 M197 78V65h25v13 M239 104V71h25V53h9V28h8v25h17v51 M264 71V59h25v12 M298 104V82h25V62h10V46h8v16h20v42 M337 62V52h12v10 M367 104V68h28V51h8V30h8v21h20v53 M395 68V57h27v11 M438 104V78h28V59h9V42h8v17h18v45 M474 59V49h13v10 M505 104V73h25V52h9V24h8v28h17v52 M530 73V61h26v12 M566 104V81h24V60h10V44h8v16h18v44 M604 60V49h12v11 M632 104V70h30V51h8V34h8v17h18v53 M662 70V58h27v12 M704 104V78h25V57h9V39h8v18h18v47 M739 57V47h12v10 M769 104V69h28V50h8V31h8v19h18v54 M798 69V57h26v12 M837 104V80h25V61h9V45h8v16h12v43'/%3E%3C/svg%3E")}
-.brand strong{color:var(--navy)}.brand small{color:#168b91}.brand-subtitle{color:#82949b;margin-right:auto;margin-left:24px}
-.icon-btn{border-color:#dfe8e8;background:#f6faf9;color:var(--navy)}
-.language-picker{display:flex;align-items:center;gap:5px;margin-left:auto;margin-right:12px;position:relative;z-index:2;color:#647b83;font-size:13px}
-.language-picker select{border:1px solid #dfe8e8;border-radius:10px;background:#fff;color:#254353;padding:8px 7px;font:800 11px 'DM Sans';outline-color:#a9d8d2}
-.finder-card{background:linear-gradient(145deg,#f0f6ee,#f7f7f1 78%);border-color:#e1e9dd}
-.map-panel{background:#f0f1eb;border-color:#e5e6de}
-@media(max-width:850px){.topbar{padding:0 12px}.brand-subtitle{display:none}.topbar::after{right:60px;width:55vw;height:52px;opacity:.48}.language-picker{margin-left:auto;margin-right:8px}.brand-icon{width:36px;height:36px}}
 .station-popup .station-types{display:block;margin-top:5px;padding-top:5px;border-top:1px solid #e8eeee;color:#167e78;font-weight:700}
 
 .intro h1 span:not(.intro-title){color:var(--cyan)}
+
+/* BiciCoruña v6 · paleta pastel coherente + modo oscuro */
+:root{--bg:#f7f3ed;--white:#fffdf9;--ink:#46534e;--muted:#87928a;--line:#e9e3d9;--navy:#647d72;--navy2:#789487;--cyan:#9bb8a7;--cyan2:#668b79;--mint:#edf3eb;--orange:#d9a17c;--shadow:0 12px 35px #59675b12}
+body{background:var(--bg);color:var(--ink)}
+.topbar{background:#fffdf9;color:#46534e;border-bottom:1px solid #e9e3d9;box-shadow:0 4px 22px #59675b12;overflow:visible}
+.brand strong{color:#536b60}.brand small{color:#8ba995}.brand-subtitle{color:#929d94}
+.header-tools{display:flex;align-items:center;gap:9px;margin-left:auto;margin-right:12px}
+.language-picker{display:flex;align-items:center;gap:3px;color:#718278;font-size:13px;margin:0}
+.lang-btn{border:0;background:transparent;color:#7b8980;font:800 10px 'DM Sans';padding:7px 5px;border-radius:7px;cursor:pointer}
+.lang-btn.active{background:#e8f0e7;color:#557663}
+.icon-btn{border-color:#e4e8df;background:#f3f5ef;color:#62796b}
+.theme-toggle{font-size:19px;width:36px;height:36px}
+.install-btn{border:1px solid #dce7dc;background:#eaf1e8;color:#557663;border-radius:10px;padding:8px 10px;font:800 10px 'DM Sans';cursor:pointer;white-space:nowrap}
+.install-btn.install-ready{background:#dcebdd;border-color:#bdd5bf}
+.finder-card{background:linear-gradient(145deg,#edf3e9,#f7f4ec 80%);border-color:#e2e9dc}
+.finder-icon{background:#e2ede2;color:#668b79}
+.primary-btn{background:linear-gradient(100deg,#718f7d,#91ad91);box-shadow:0 8px 18px #718f7d30}
+.mode.active{border-color:#b6cbb6;background:#eff5eb;box-shadow:inset 0 0 0 1px #d5e3d2}
+.text-btn,.external-link,footer a{color:#668b79}
+.map-label{background:#718b7b;color:#fff}.map-label span{color:#e4eee1}
+.map-panel{background:#eeeee6;border-color:#e5e5da}
+.station-marker{background:#7d9d83;box-shadow:0 1px 5px #0003}.station-marker.empty{background:#d4a078}
+.legend-bike{background:#7d9d83;box-shadow:0 0 0 1px #7d9d83}.legend-lane{background:#a4bca1}
+.footer-mark{background:#718b7b}
+.mobile-nav{background:#647d70f5}.mobile-nav button span{color:#d5e5d1}
+.navigation-panel{border-color:#c8dccb;background:#eef5eb;color:#4d6956}
+@media(max-width:850px){.topbar{padding:0 9px}.header-tools{gap:4px;margin-right:5px}.language-picker{gap:0}.lang-btn{font-size:9px;padding:7px 3px}.install-btn{padding:7px 8px}.install-btn span{display:none}.theme-toggle{width:32px;height:34px}.brand-icon{width:34px;height:34px}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#252b28;--white:#303833;--ink:#e7ece5;--muted:#aab5aa;--line:#465149;--navy:#303a34;--navy2:#405348;--cyan:#a3bea5;--cyan2:#a3c0a5;--mint:#344238;--orange:#d8a17e;--shadow:0 12px 35px #0004}
+:root[data-theme="dark"] body{background:var(--bg);color:var(--ink)}
+:root[data-theme="dark"] .topbar{background:#303833;color:#e7ece5;border-color:#465149}
+:root[data-theme="dark"] .brand strong{color:#edf2eb}:root[data-theme="dark"] .brand small{color:#b4cfb5}:root[data-theme="dark"] .brand-subtitle{color:#aab5aa}
+:root[data-theme="dark"] .panel,:root[data-theme="dark"] .modal-card{background:#303833;border-color:#465149;color:var(--ink)}
+:root[data-theme="dark"] .finder-card{background:linear-gradient(145deg,#35443a,#303833);border-color:#4b5a4d}
+:root[data-theme="dark"] .input-wrap,:root[data-theme="dark"] .destination-input input,:root[data-theme="dark"] .station-search{background:#252b28;border-color:#4b574e;color:#e7ece5}
+:root[data-theme="dark"] .mode,:root[data-theme="dark"] .swap-btn{background:#303833;border-color:#4b574e;color:#e7ece5}
+:root[data-theme="dark"] .mode.active{background:#3b4b3e;border-color:#78977d}
+:root[data-theme="dark"] .check-row,:root[data-theme="dark"] .result-detail{color:#c0cabe}
+:root[data-theme="dark"] .map-panel{background:#303833;border-color:#465149}
+:root[data-theme="dark"] .map-label{background:#405348}:root[data-theme="dark"] .map-legend,:root[data-theme="dark"] .map-reset{background:#303833;color:#e7ece5;border:1px solid #465149}
+:root[data-theme="dark"] .mobile-nav{background:#202622f7}
+:root[data-theme="dark"] .install-btn,:root[data-theme="dark"] .lang-btn.active{background:#405348;border-color:#5b725f;color:#e1eee0}
+:root[data-theme="dark"] .icon-btn{background:#3a443d;border-color:#536055;color:#e7ece5}
+:root[data-theme="dark"] .navigation-panel{background:#34463a;border-color:#526b57;color:#e0ebe0}
+:root[data-theme="dark"] footer,:root[data-theme="dark"] .data-note{color:#9eaa9f}
