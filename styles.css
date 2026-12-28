@@ -68,3 +68,12 @@ body{background:var(--bg);color:var(--ink)}
 /* Navegación: solo se muestran recursos gráficos suministrados en el proyecto. */
 .mobile-nav button img{width:27px;height:27px;object-fit:contain;border-radius:7px}
 .nearest-note{margin:8px 2px 2px;color:var(--muted,#718078);font-size:.78rem;line-height:1.4}
+
+/* Iconos originales de la navegación inferior */
+@media(max-width:850px){
+  .mobile-nav{height:calc(68px + env(safe-area-inset-bottom, 0px));padding-bottom:max(7px,env(safe-area-inset-bottom, 0px))}
+  body{padding-bottom:calc(78px + env(safe-area-inset-bottom, 0px))}
+  .mobile-nav button{gap:3px}
+  .mobile-nav button img{width:40px;height:40px;object-fit:contain;border-radius:9px}
+  .mobile-nav button span{font-size:10px;line-height:1.2;color:inherit}
+}

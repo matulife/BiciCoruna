@@ -62,7 +62,11 @@
     <section class="map-panel" id="mapSection"><div class="map-label" data-i18n="mapLabel">MAPA EN DIRECTO · A CORUÑA</div><div id="map"></div><div class="map-legend"><span><i class="legend-bike"></i> Estación BiciCoruña</span><span><i class="legend-lane"></i> Vía ciclable</span></div><button id="mapReset" class="map-reset">Centrar A Coruña</button></section>
   </main>
   <div id="stationModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-card"><div class="modal-head"><div><span class="eyebrow">BICICORUÑA</span><h2 id="modalTitle">Elige una estación</h2></div><button id="closeModal" class="icon-btn">×</button></div><input id="stationSearch" class="station-search" placeholder="Buscar estación…"><div id="stationList" class="station-list"></div></div></div>
-  <nav class="mobile-nav" aria-label="Navegación"><button data-scroll="finderTitle">Estaciones</button><button data-scroll="origin">Planificar</button><button data-scroll="mapSection"><img src="Mapa.webp" alt=""/>Mapa</button></nav><footer><span class="footer-mark">A</span><span>Proyecto independiente · Datos públicos</span> · <a href="https://www.coruna.gal/bicicoruna/es" target="_blank" rel="noreferrer">BiciCoruña</a></footer>
+  <nav class="mobile-nav" aria-label="Navegación">
+    <button data-scroll="finderTitle"><img src="nav-estaciones.jpeg" alt="" width="40" height="40"/><span data-i18n="navStations">Estaciones</span></button>
+    <button data-scroll="origin"><img src="nav-planificar.jpeg" alt="" width="40" height="40"/><span data-i18n="navPlan">Planificar</span></button>
+    <button data-scroll="mapSection"><img src="nav-mapa.jpeg" alt="" width="40" height="40"/><span data-i18n="navMap">Mapa</span></button>
+  </nav><footer><span class="footer-mark">A</span><span>Proyecto independiente · Datos públicos</span> · <a href="https://www.coruna.gal/bicicoruna/es" target="_blank" rel="noreferrer">BiciCoruña</a></footer>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="app.js"></script>
 </body>
