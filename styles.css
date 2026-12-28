@@ -110,3 +110,17 @@ body{background:var(--bg);color:var(--ink)}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
 }
+
+/* Campos de salida y llegada compactos */
+.field-group .input-wrap{
+  width:100%;
+  max-width:340px;
+  height:42px;
+  padding:0 10px;
+  gap:8px;
+  margin-top:5px;
+}
+.field-group .field-actions{margin-top:5px}
+@media(max-width:850px){
+  .field-group .input-wrap{height:42px}
+}
