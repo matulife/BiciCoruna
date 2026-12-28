@@ -76,3 +76,37 @@ body{background:var(--bg);color:var(--ink)}
   .brand-icon{width:52px;height:52px}
   .brand{gap:7px}
 }
+
+/* Ajustes para leer y escribir en pantallas pequeñas */
+@media(max-width:850px){
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:76px}
+  .layout,.panel,.field-group,.input-wrap{min-width:0}
+  .input-wrap input,.station-search,.destination-input input{
+    font-size:16px;
+    line-height:1.35;
+  }
+  .input-wrap,.station-search{scroll-margin-top:80px;scroll-margin-bottom:24px}
+  .map-panel{height:34vh;min-height:180px;max-height:280px}
+  @supports(height:1svh){
+    .map-panel{height:34svh}
+  }
+  .modal-card{max-height:80vh;min-height:0}
+  @supports(height:1dvh){
+    .modal-card{max-height:80dvh}
+  }
+  .station-list{min-height:0}
+  .topbar{gap:5px}
+  .header-tools{min-width:0;gap:4px;margin:0}
+}
+@media(max-width:390px){
+  .topbar{padding:0 6px}
+  .brand-icon{width:40px;height:40px}
+  .brand{gap:4px}
+  .brand strong{font-size:13px}
+  .brand small{font-size:7px;letter-spacing:.6px}
+  .topbar #locateBtn{width:32px;height:34px;flex:none}
+  .lang-btn{padding:7px 2px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+}
